@@ -19,6 +19,13 @@ from fastapi.staticfiles import StaticFiles
 # Importar rutas del dashboard
 from api.dashboard_routes import dashboard_router
 
+# Importar rutas de inteligencia médica
+try:
+    from cognita.api.routes.medical import router as medical_router
+except ImportError:
+    medical_router = None
+    logging.warning("No se pudo importar medical_router")
+
 # Configurar logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -91,6 +98,10 @@ app.add_middleware(
 
 # Incluir rutas del dashboard
 app.include_router(dashboard_router)
+
+# Incluir rutas de inteligencia médica si están disponibles
+if medical_router:
+    app.include_router(medical_router)
 
 # ============================================================================
 # WEBSOCKET PARA ACTUALIZACIONES EN TIEMPO REAL
