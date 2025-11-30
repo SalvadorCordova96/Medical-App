@@ -1,0 +1,40 @@
+# Servidor FastAPI
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-dotenv==1.0.0
+pydantic==2.5.3
+websockets==12.0
+
+# Cliente HTTP para CLI
+aiohttp==3.9.1
+requests==2.31.0
+
+# Memoria del sistema
+redis==5.0.1
+# chromadb==0.4.22
+sqlalchemy==2.0.25
+aiosqlite==0.19.0
+
+# LLM y IA
+# langgraph>=0.2.0
+# langchain>=0.2.0
+# langchain-community>=0.0.30
+# openai>=1.30.0
+# anthropic>=0.40.0
+# sentence-transformers==2.3.1
+
+# Utilidades
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
+nest_asyncio
+
+# Dashboard Revolucionario - Sistema Cardiovascular Orgánico
+asyncpg==0.29.0
+numpy
+scipy==1.11.4
+python-multipart==0.0.6
+
+# Testing para dashboard
+pytest==7.4.3
+pytest-asyncio==0.21.1
+httpx==0.25.2

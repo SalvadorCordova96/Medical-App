@@ -1,0 +1,194 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "cognita-ai"
+version = "2.0.0"
+description = "Sistema local de pensamiento crítico contra desinformación"
+authors = [
+    { name = "Cognita AI Team" }
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+# ============================================================================
+# DEPENDENCIAS PRINCIPALES
+# ============================================================================
+dependencies = [
+    # FastAPI & Web
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "python-dotenv>=1.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+
+    # LangChain & LangGraph
+    "langchain>=0.1.0",
+    "langgraph>=0.0.40",
+    "langsmith>=0.1.0",
+
+    # LLMs
+    "anthropic>=0.7.0",
+    "openai>=1.0.0",
+
+    # Base de Datos & Persistencia
+    "sqlalchemy>=2.0.0",
+    "psycopg2-binary>=2.9.0",  # PostgreSQL
+    "asyncpg>=0.29.0",  # Async PostgreSQL
+
+    # Vector DB
+    "chromadb>=0.4.0",
+    "sentence-transformers>=2.2.0",
+
+    # Caché & Memory
+    "redis>=5.0.0",
+    "aioredis>=2.0.0",
+
+    # Search & Web
+    "tavily-python>=0.2.0",
+
+    # Audio (MiniMax)
+    "websockets>=12.0",
+    "pydantic-core>=2.0.0",
+
+test = [
+    # Testing Framework
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.0",
+    "pytest-timeout>=2.1.0",
+    "pytest-xdist>=3.5.0",  # Paralización de tests
+    "pytest-watch>=4.2.0",  # Watch mode para desarrollo
+
+    # LangSmith Testing
+    "langsmith[pytest]>=0.3.4",
+    "agentevals>=0.1.0",  # Trajectory evaluations
+
+    # Code Quality
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.7.0",
+    "pre-commit>=3.5.0",
+
+    # Mocking & Fixtures
+    "responses>=0.24.0",  # Mock HTTP requests
+    "faker>=20.0.0",  # Generate test data
+]
+
+dev = [
+    # IDE & Debugging
+    "ipython>=8.17.0",
+    "ipdb>=0.13.0",
+    "rich>=13.7.0",  # Better terminal output
+
+    # Documentation
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.4.0",
+
+    # Performance
+    "py-spy>=0.3.0",  # Profiling
+    "memory-profiler>=0.61.0",  # Memory profiling
+]
+
+# ============================================================================
+# HERRAMIENTAS DE DESARROLLO
+# ============================================================================
+[tool.pytest.ini_options]
+minversion = "7.4"
+# Test discovery
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# Test paths
+testpaths = ["tests"]
+addopts = [
+    "-v",                              # Verbose
+    "--strict-markers",                # Fail on unknown markers
+    "--tb=short",                      # Short traceback format
+    "--disable-warnings",              # No deprecation warnings (limpio)
+    "-ra",                             # Show summary of all test results
+    "--cov=cognita",                   # Coverage para cognita/
+    "--cov-report=term-missing",       # Show missing lines
+    "--cov-report=html:htmlcov",       # HTML report
+]
+
+# Markers personalizados
+markers = [
+    "unit: test unitario (rápido, sin dependencias externas)",
+    "integration: test de integración (requiere componentes)",
+    "async: test asincrónico",
+    "slow: test lento (requiere API o DB)",
+    "langsmith: test con LangSmith tracking",
+]
+
+# Asyncio mode
+asyncio_mode = "auto"
+
+# Timeout para tests (en segundos)
+timeout = 300
+
+# Logging
+log_cli = false
+log_cli_level = "INFO"
+log_file = "tests/pytest.log"
+log_file_level = "DEBUG"
+
+[tool.coverage.run]
+source = ["cognita"]
+omit = [
+    "*/tests/*",
+    "*/__main__.py",
+    "*/venv/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+precision = 2
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false  # Menos estricto para desarrollo
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+ignore = ["E501"]  # Líneas largas (black lo maneja)
+
+[tool.black]
+line-length = 100
+target-version = ['py310']
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.isort]
+profile = "black"
+line_length = 100

@@ -1,0 +1,14 @@
+{
+  "dependencies": [
+    "langchain",
+    "langchain-openai",
+    "langchain-community",
+    "anthropic",
+    "chromadb",
+    "./cognita"
+  ],
+  "graphs": {
+    "agent": "./cognita/graph/agent.py:graph"
+  },
+  "env": "./.env"
+}
